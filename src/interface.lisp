@@ -101,7 +101,7 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
   (has-opacity-p nil :type boolean)
   (colors        0   :type (unsigned-byte 16))
   (palette       nil :type (or (simple-array (unsigned-byte 32)) null))
-  (pixel-ratio   1   :type (or ratio bit))
+  (pixel-ratio   1   :type rational)
   (user-data     nil :type (or simple-string null))
   (frames        0   :type (unsigned-byte 16))
   (layers        nil :type property-list)
