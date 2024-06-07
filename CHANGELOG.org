@@ -12,6 +12,9 @@ adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 *** Fixed
 - Loading sprites with double-wide pixels.
 
+*** Changed
+- Tags are now stored in a plist rather than an array, just like layers.
+
 
 ** [[https://gitlab.com/lockie/cl-aseprite/-/releases/0.0.1][0.0.1]] - 2024-05-25
 *** Added

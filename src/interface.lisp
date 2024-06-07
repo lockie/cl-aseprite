@@ -6,13 +6,11 @@
 
 * first-frame: index of first tagged frame
 * last-frame:  index of last tagged frame
-* name:        name
 * direction:   one of :FORWARD, :REVERSE, :PING-PONG or :PING-PONG-REVERSE
 * repeat:      repeat N times. 0 means infinite, 1 once etc.
 * user-data:   user data"
   (first-frame 0   :type (unsigned-byte 16))
   (last-frame  0   :type (unsigned-byte 16))
-  (name        ""  :type simple-string)
   (direction   nil :type keyword)
   (repeat      0   :type (unsigned-byte 16))
   (user-data   nil :type (or simple-string null)))
@@ -106,7 +104,7 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
   (user-data     nil :type (or simple-string null))
   (frames        0   :type (unsigned-byte 16))
   (layers        nil :type property-list)
-  (tags          nil :type (or (simple-array tag) null)))
+  (tags          nil :type property-list))
 
 (declaim
  (ftype (function ((unsigned-byte 8)
@@ -207,11 +205,12 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
         :for direction   := (core::tag-direction tag)
         :for repeat      := (core::tag-repeat tag)
         :for name        := (core::tag-name tag)
-        :collecting      (make-tag :first-frame first-frame
-                                   :last-frame  last-frame
-                                   :direction   direction
-                                   :repeat      repeat
-                                   :name        name)))
+        :nconcing        (list
+                          (format-symbol :keyword "~:@(~A~)" name)
+                          (make-tag :first-frame first-frame
+                                    :last-frame  last-frame
+                                    :direction   direction
+                                    :repeat      repeat))))
 
 (declaim (ftype (function (core::palette-chunk-data
                            (or null (simple-array (unsigned-byte 32))))
@@ -298,8 +297,9 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
                        (null  (setf sprite-user-data userdata))
                        (layer (setf (layer-user-data last-object) userdata))
                        (cel   (setf (cel-user-data last-object) userdata))
-                       (list  (setf (tag-user-data (first last-object)) userdata
-                                    last-object (rest last-object))))))))
+                       (list  (setf (tag-user-data (second last-object))
+                                    userdata
+                                    last-object (cddr last-object))))))))
       :finally (return
                  (make-sprite
                   :width         (core::file-width file)
@@ -317,6 +317,4 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
                   :user-data     sprite-user-data
                   :frames        (core::file-frames-size file)
                   :layers        layers
-                  :tags          (make-array (length tags)
-                                             :element-type 'tag
-                                             :initial-contents tags))))))
+                  :tags          tags)))))
