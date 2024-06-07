@@ -51,6 +51,7 @@ structures.")
    #:layer-referencep
    #:layer-type
    #:layer-child-level
+   #:layer-blend-mode
    #:layer-opacity
    #:layer-tileset-index
    #:layer-user-data
