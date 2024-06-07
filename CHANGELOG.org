@@ -14,6 +14,7 @@ adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 
 *** Changed
 - Tags are now stored in a plist rather than an array, just like layers.
+- Minor refactoring of type of user data fields.
 
 
 ** [[https://gitlab.com/lockie/cl-aseprite/-/releases/0.0.1][0.0.1]] - 2024-05-25

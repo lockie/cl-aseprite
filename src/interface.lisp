@@ -1,6 +1,8 @@
 (in-package #:cl-aseprite)
 
 
+(deftype user-data () '(or simple-string null))
+
 (defstruct tag
   "Representation of tag.
 
@@ -13,7 +15,7 @@
   (last-frame  0   :type (unsigned-byte 16))
   (direction   nil :type keyword)
   (repeat      0   :type (unsigned-byte 16))
-  (user-data   nil :type (or simple-string null)))
+  (user-data   nil :type user-data))
 
 (defstruct cel
   "Representation of cel.
@@ -41,7 +43,7 @@
   (opacity               0   :type (unsigned-byte 8))
   (z-index               0   :type (signed-byte 16))
   (type                  nil :type keyword)
-  (user-data             nil :type (or simple-string null))
+  (user-data             nil :type user-data)
   (width                 0   :type (unsigned-byte 16))
   (height                0   :type (unsigned-byte 16))
   (data                  nil :type (or (simple-array (unsigned-byte 8)) null))
@@ -75,7 +77,7 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
   (blend-mode    nil :type keyword)
   (opacity       0   :type (unsigned-byte 8))
   (tileset-index 0   :type (or (unsigned-byte 32) null))
-  (user-data     nil :type (or simple-string null))
+  (user-data     nil :type user-data)
   (cels          #() :type (simple-array (or cel null))))
 
 (defstruct sprite
@@ -101,7 +103,7 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
   (colors        0   :type (unsigned-byte 16))
   (palette       nil :type (or (simple-array (unsigned-byte 32)) null))
   (pixel-ratio   1   :type rational)
-  (user-data     nil :type (or simple-string null))
+  (user-data     nil :type user-data)
   (frames        0   :type (unsigned-byte 16))
   (layers        nil :type property-list)
   (tags          nil :type property-list))
