@@ -16,3 +16,13 @@ test:
   stage: test
   script:
     - sbcl --load test.lisp
+
+pages:
+  stage: deploy
+  only:
+    - main
+  script:
+    - sbcl --quit --load doc.lisp
+  artifacts:
+    paths:
+      - public

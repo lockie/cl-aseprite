@@ -1,0 +1,1 @@
+You can visit the documentation page [[https://lockie.gitlab.io/cl-aseprite][here]].

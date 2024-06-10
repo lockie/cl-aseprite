@@ -4,11 +4,12 @@
 (defstruct tag
   "Representation of tag.
 
-* first-frame: index of first tagged frame
-* last-frame:  index of last tagged frame
-* direction:   one of :FORWARD, :REVERSE, :PING-PONG or :PING-PONG-REVERSE
-* repeat:      repeat N times. 0 means infinite, 1 once etc.
-* user-data:   user data"
+* `FIRST-FRAME`: index of first tagged frame
+* `LAST-FRAME`:  index of last tagged frame
+* `DIRECTION`:   one of `:FORWARD`, `:REVERSE`, `:PING-PONG` or
+`:PING-PONG-REVERSE`
+* `REPEAT`:      repeat N times. 0 means infinite, 1 once etc.
+* `USER-DATA`:   user data"
   (first-frame 0   :type (unsigned-byte 16))
   (last-frame  0   :type (unsigned-byte 16))
   (direction   nil :type keyword)
@@ -18,23 +19,23 @@
 (defstruct cel
   "Representation of cel.
 
-* duration:              duration in milliseconds
-* x:                     x position of cel data
-* y:                     y position of cel data
-* opacity:               opacity level
-* type:                  one of :IMAGE, :LINKED or :TILEMAP
-* user-data:             user data
-* z-index:               z-index
-* width:                 width in pixels (for :IMAGE type) or in tiles
+* `DURATION`:              duration in milliseconds
+* `X`:                     x position of cel data
+* `Y`:                     y position of cel data
+* `OPACITY`:               opacity level
+* `Z-INDEX`:               z-index
+* `TYPE`:                  one of `:IMAGE`, `:LINKED` or `:TILEMAP`
+* `USER-DATA`:             user data
+* `WIDTH`:                 width in pixels (for `:IMAGE` type) or in tiles
 (for :TILEMAP type)
-* height:                height in pixels (for :IMAGE type) or in tiles
+* `HEIGHT`:                height in pixels (for `:IMAGE` type) or in tiles
 (for :TILEMAP type)
-* data:                  raw data, only for :IMAGE and :TILEMAP types
-* position:              frame position to link with (only for :LINKED type)
-* id-bitmask:            bitmask for tile ID (only for :TILEMAP type)
-* x-flip-bitmask:        bitmask for X flip (only for :TILEMAP type)
-* y-flip-bitmask:        bitmask for Y flip (only for :TILEMAP type)
-* diagonal-flip-bitmask: bitmask for diagonal flip (only for :TILEMAP type)"
+* `DATA`:                  raw data, only for `:IMAGE` and `:TILEMAP` types
+* `FRAME-POSITION`:        frame position to link with (only for `:LINKED` type)
+* `ID-BITMASK`:            bitmask for tile ID (only for `:TILEMAP` type)
+* `X-FLIP-BITMASK`:        bitmask for X flip (only for `:TILEMAP` type)
+* `Y-FLIP-BITMASK`:        bitmask for Y flip (only for `:TILEMAP` type)
+* `DIAGONAL-FLIP-BITMASK`: bitmask for diagonal flip (only for `:TILEMAP` type)"
   (duration              0   :type (unsigned-byte 16))
   (x                     0   :type (signed-byte 16))
   (y                     0   :type (signed-byte 16))
@@ -54,18 +55,19 @@
 (defstruct layer
   "Representation of layer.
 
-* visiblep:      whether layer is visible
-* backgroundp:   whether layer is background layer
-* continuousp:   whether layer is continuous (prefers linked cels)
-* referencep:    whether layer is reference layer
-* type:          one of :IMAGE, :GROUP or :TILEMAP
-* child-level:   relationship with next layer in layers list, see
-https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
-* blend-mode:    keyword indicating blend mode
-* opacity:       layer opacity. only valid if (sprite-has-opacity-p) is T
-* tileset-index: only for type = :TILEMAP
-* user-data:     user data
-* cels:          array of cels, indices correspond to frame numbers"
+* `VISIBLEP`:      whether layer is visible
+* `BACKGROUNDP`:   whether layer is background layer
+* `CONTINUOUSP`:   whether layer is continuous (prefers linked cels)
+* `REFERENCEP`:    whether layer is reference layer
+* `TYPE`:          one of `:IMAGE`, `:GROUP` or `:TILEMAP`
+* `CHILD-LEVEL`:   relationship with next layer in layers list, see
+[here
+](https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1)
+* `BLEND-MODE`:    keyword indicating blend mode
+* `OPACITY`:       layer opacity. only valid if `SPRITE-HAS-OPACITY-P` is `T`
+* `TILESET-INDEX`: only for `:TILEMAP` type
+* `USER-DATA`:     user data
+* `CELS`:          array of `CEL`s, indices correspond to frame numbers"
   (visiblep      nil :type boolean)
   (backgroundp   nil :type boolean)
   (continuousp   nil :type boolean)
@@ -81,18 +83,21 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
 (defstruct sprite
   "Representation of sprite.
 
-* width:             width in pixels
-* height:            height in pixels
-* color-depth:       color depth in bits per pixel, could be 32 (ABGR), 16 (grayscale) or 8 (indexed)
-* color-profile:     :SRGB or NIL (corresponding to \"None\")
-* has-opacity-p:     whether there is opaque color
-* transparent-index: palette entry index for transparent color (only for indexed sprites)
-* colors:            number of colors
-* palette:           palette as an array of packed ABGR values
-* pixel-ratio:       pixel width/pixel height
-* user-data:         user data
-* frames:            number of frames in each layer
-* layers:            plist of sprite layers in reversed order"
+* `WIDTH`:             width in pixels
+* `HEIGHT`:            height in pixels
+* `COLOR-DEPTH`:       color depth in bits per pixel, could be 32 (ABGR),
+16 (grayscale) or 8 (indexed)
+* `COLOR-PROFILE`:     `:SRGB` or `NIL` (corresponding to \"None\")
+* `HAS-OPACITY-P`:     whether there is opaque color
+* `TRANSPARENT-INDEX`: palette entry index for transparent color (only for 
+indexed sprites)
+* `COLORS`:            number of colors
+* `PALETTE`:           palette as an array of packed ABGR values
+* `PIXEL-RATIO`:       pixel width/pixel height
+* `USER-DATA`:         user data
+* `FRAMES`:            number of frames in each layer
+* `LAYERS`:            plist of sprite `LAYER`s in reversed order
+* `TAGS`:              plist of frame `TAG`s"
   (width             0   :type (unsigned-byte 16))
   (height            0   :type (unsigned-byte 16))
   (color-depth       0   :type (unsigned-byte 16))
@@ -238,7 +243,9 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
     ""))
 
 (defun load-sprite (filespec)
-  "Loads Aseprite file from given FILESPEC, either path or binary stream."
+  "Loads Aseprite file from given `FILESPEC`, either path or binary stream.
+
+See `SPRITE`."
   (let+ (((&values stream close-stream-p)
           (etypecase filespec
             ((or string pathname)
