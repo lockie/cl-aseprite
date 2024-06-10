@@ -41,16 +41,17 @@
 (define-test sprite-metadata
   :parent cl-aseprite
   (let ((sprite (load-sprite (test-file "empty"))))
-    (is =       32    (sprite-width         sprite))
-    (is =       32    (sprite-height        sprite))
-    (is =       32    (sprite-color-depth   sprite))
-    (is eq      :srgb (sprite-color-profile sprite))
-    (is eq      t     (sprite-has-opacity-p sprite))
-    (is =       1     (sprite-colors        sprite))
-    (is =       1     (sprite-pixel-ratio   sprite))
-    (is string= ""    (sprite-user-data     sprite))
-    (is =       1     (sprite-frames        sprite))
-    (is eq      nil   (sprite-tags          sprite))))
+    (is =       32    (sprite-width             sprite))
+    (is =       32    (sprite-height            sprite))
+    (is =       32    (sprite-color-depth       sprite))
+    (is eq      :srgb (sprite-color-profile     sprite))
+    (is eq      t     (sprite-has-opacity-p     sprite))
+    (is =       0     (sprite-transparent-index sprite))
+    (is =       1     (sprite-colors            sprite))
+    (is =       1     (sprite-pixel-ratio       sprite))
+    (is string= ""    (sprite-user-data         sprite))
+    (is =       1     (sprite-frames            sprite))
+    (is eq      nil   (sprite-tags              sprite))))
 
 (define-test grayscale
   :parent cl-aseprite
@@ -60,9 +61,10 @@
 (define-test indexed
   :parent cl-aseprite
   (let ((sprite (load-sprite (test-file "indexed"))))
-    (is = 8 (sprite-color-depth sprite))))
+    (is = 8 (sprite-color-depth sprite))
+    (is = 1 (sprite-transparent-index sprite))))
 
-(define-test indexed
+(define-test color-profile
   :parent cl-aseprite
   (let ((sprite (load-sprite (test-file "color-profile"))))
     (is eq nil (sprite-color-profile sprite))))

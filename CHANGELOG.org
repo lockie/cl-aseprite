@@ -9,6 +9,7 @@ adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 *** Added
 - Missing layer blend mode field.
 - Test suite.
+- Missing sprite transparent index field.
 
 *** Fixed
 - Loading sprites with double-wide pixels.

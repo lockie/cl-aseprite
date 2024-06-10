@@ -93,18 +93,19 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
 * user-data:         user data
 * frames:            number of frames in each layer
 * layers:            plist of sprite layers in reversed order"
-  (width         0   :type (unsigned-byte 16))
-  (height        0   :type (unsigned-byte 16))
-  (color-depth   0   :type (unsigned-byte 16))
-  (color-profile nil :type (or keyword null))
-  (has-opacity-p nil :type boolean)
-  (colors        0   :type (unsigned-byte 16))
-  (palette       nil :type (or (simple-array (unsigned-byte 32)) null))
-  (pixel-ratio   1   :type rational)
-  (user-data     ""  :type simple-string)
-  (frames        0   :type (unsigned-byte 16))
-  (layers        nil :type property-list)
-  (tags          nil :type property-list))
+  (width             0   :type (unsigned-byte 16))
+  (height            0   :type (unsigned-byte 16))
+  (color-depth       0   :type (unsigned-byte 16))
+  (color-profile     nil :type (or keyword null))
+  (has-opacity-p     nil :type boolean)
+  (transparent-index 0   :type (unsigned-byte 8))
+  (colors            0   :type (unsigned-byte 16))
+  (palette           nil :type (or (simple-array (unsigned-byte 32)) null))
+  (pixel-ratio       1   :type rational)
+  (user-data         ""  :type simple-string)
+  (frames            0   :type (unsigned-byte 16))
+  (layers            nil :type property-list)
+  (tags              nil :type property-list))
 
 (declaim
  (ftype (function ((unsigned-byte 8)
@@ -303,19 +304,20 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
                                     last-object (cddr last-object))))))))
       :finally (return
                  (make-sprite
-                  :width         (core::file-width file)
-                  :height        (core::file-height file)
-                  :color-depth   (core::file-color-depth file)
-                  :color-profile color-profile
-                  :has-opacity-p (plusp (logand (core::file-flags file) 1))
-                  :colors        (core::file-colors file)
-                  :palette       palette
-                  :pixel-ratio   (let ((pw (core::file-pixel-width file))
-                                       (ph (core::file-pixel-height file)))
-                                   (if (or (zerop pw) (zerop ph))
-                                       1
-                                       (/ pw ph)))
-                  :user-data     sprite-user-data
-                  :frames        (core::file-frames-size file)
-                  :layers        layers
-                  :tags          tags)))))
+                  :width             (core::file-width file)
+                  :height            (core::file-height file)
+                  :color-depth       (core::file-color-depth file)
+                  :color-profile     color-profile
+                  :has-opacity-p     (plusp (logand (core::file-flags file) 1))
+                  :transparent-index (core::file-transparent-index file)
+                  :colors            (core::file-colors file)
+                  :palette           palette
+                  :pixel-ratio       (let ((pw (core::file-pixel-width file))
+                                           (ph (core::file-pixel-height file)))
+                                       (if (or (zerop pw) (zerop ph))
+                                           1
+                                           (/ pw ph)))
+                  :user-data         sprite-user-data
+                  :frames            (core::file-frames-size file)
+                  :layers            layers
+                  :tags              tags)))))

@@ -62,6 +62,7 @@ structures.")
    #:sprite-color-depth
    #:sprite-color-profile
    #:sprite-has-opacity-p
+   #:sprite-transparent-index
    #:sprite-colors
    #:sprite-palette
    #:sprite-pixel-ratio
