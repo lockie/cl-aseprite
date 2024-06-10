@@ -1,5 +1,5 @@
 (defsystem "cl-aseprite"
-  :version "0.0.1"
+  :version "0.1.0"
   :author "Andrew Kravchuk <awkravchuk@gmail.com>"
   :license "MIT"
   :homepage "https://gitlab.com/lockie/cl-aseprite"
