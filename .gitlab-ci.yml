@@ -1,0 +1,18 @@
+image: debian:unstable
+
+variables:
+  DEBIAN_FRONTEND: "noninteractive"
+
+default:
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends ca-certificates curl netbase sbcl
+    - curl --output-dir /tmp -sO https://beta.quicklisp.org/quicklisp.lisp
+    - sbcl --load /tmp/quicklisp.lisp --eval '(quicklisp-quickstart:install)' --eval '(ql-util:without-prompting (ql:add-to-init-file))' --quit
+    - ln -vsf ${CI_PROJECT_DIR} ${HOME}/quicklisp/local-projects/cl-aseprite
+    - sbcl --eval '(ql:register-local-projects)' --quit
+
+test:
+  stage: test
+  script:
+    - sbcl --load test.lisp

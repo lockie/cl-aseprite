@@ -8,6 +8,7 @@ adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 ** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.0.1...develop][Unreleased]]
 *** Added
 - Missing layer blend mode field.
+- Test suite.
 
 *** Fixed
 - Loading sprites with double-wide pixels.

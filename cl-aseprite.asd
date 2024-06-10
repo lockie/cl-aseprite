@@ -21,6 +21,7 @@
   :components ((:module "tests"
                 :components
                 ((:file "package")
-                 (:file "main"))))
+                 (:file "main")
+                 (:file "tests"))))
   :description "Test system for cl-aseprite"
   :perform (test-op (op c) (uiop:symbol-call #:cl-aseprite/tests '#:run)))
