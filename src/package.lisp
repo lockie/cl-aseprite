@@ -16,7 +16,7 @@ parsing `.aseprite` files created with [Aseprite](https://aseprite.org) and
 structures.")
   (:nicknames #:aseprite #:ase)
   (:use #:cl #:let-plus)
-  (:import-from #:alexandria #:format-symbol #:when-let)
+  (:import-from #:alexandria #:format-symbol #:if-let)
   (:import-from #:lisp-binary #:read-binary)
   (:import-from #:trivial-types #:property-list)
   (:local-nicknames (#:core #:cl-aseprite.core))

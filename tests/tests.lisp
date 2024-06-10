@@ -41,16 +41,16 @@
 (define-test sprite-metadata
   :parent cl-aseprite
   (let ((sprite (load-sprite (test-file "empty"))))
-    (is =  32    (sprite-width         sprite))
-    (is =  32    (sprite-height        sprite))
-    (is =  32    (sprite-color-depth   sprite))
-    (is eq :srgb (sprite-color-profile sprite))
-    (is eq t     (sprite-has-opacity-p sprite))
-    (is =  1     (sprite-colors        sprite))
-    (is =  1     (sprite-pixel-ratio   sprite))
-    (is eq nil   (sprite-user-data     sprite))
-    (is =  1     (sprite-frames        sprite))
-    (is eq nil   (sprite-tags          sprite))))
+    (is =       32    (sprite-width         sprite))
+    (is =       32    (sprite-height        sprite))
+    (is =       32    (sprite-color-depth   sprite))
+    (is eq      :srgb (sprite-color-profile sprite))
+    (is eq      t     (sprite-has-opacity-p sprite))
+    (is =       1     (sprite-colors        sprite))
+    (is =       1     (sprite-pixel-ratio   sprite))
+    (is string= ""    (sprite-user-data     sprite))
+    (is =       1     (sprite-frames        sprite))
+    (is eq      nil   (sprite-tags          sprite))))
 
 (define-test grayscale
   :parent cl-aseprite
@@ -116,7 +116,7 @@
     (is eq      :normal    (layer-blend-mode    layer2))
     (is =       255        (layer-opacity       layer2))
     (is eq      nil        (layer-tileset-index layer2))
-    (is eq      nil        (layer-user-data     layer2))
+    (is string= ""         (layer-user-data     layer2))
     (is equalp  #(nil)     (layer-cels          layer2))
 
     (is eq      t          (layer-visiblep      group1))
@@ -128,7 +128,7 @@
     (is eq      :normal    (layer-blend-mode    group1))
     (is =       0          (layer-opacity       group1))
     (is eq      nil        (layer-tileset-index group1))
-    (is eq      nil        (layer-user-data     group1))
+    (is string= ""         (layer-user-data     group1))
     (is equalp  #(nil)     (layer-cels          group1))
 
     (is eq      t          (layer-visiblep      reference1))
@@ -140,7 +140,7 @@
     (is eq      :normal    (layer-blend-mode    reference1))
     (is =       255        (layer-opacity       reference1))
     (is eq      nil        (layer-tileset-index reference1))
-    (is eq      nil        (layer-user-data     reference1))
+    (is string= ""         (layer-user-data     reference1))
     (is equalp  #(nil)     (layer-cels          reference1))))
 
 (define-test cel
@@ -193,7 +193,7 @@
     (is =       2                  (tag-last-frame  tag2))
     (is eq      :reverse           (tag-direction   tag2))
     (is =       12                 (tag-repeat      tag2))
-    (is eq      nil                (tag-user-data   tag2))
+    (is string= ""                 (tag-user-data   tag2))
 
     (is =       3                  (tag-first-frame tag3))
     (is =       4                  (tag-last-frame  tag3))
@@ -205,4 +205,4 @@
     (is =       4                  (tag-last-frame  tag4))
     (is eq      :ping-pong-reverse (tag-direction   tag4))
     (is =       0                  (tag-repeat      tag4))
-    (is eq      nil                (tag-user-data   tag4))))
+    (is string= ""                 (tag-user-data   tag4))))
