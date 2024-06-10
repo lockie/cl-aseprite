@@ -45,7 +45,7 @@
   (width                 0   :type (unsigned-byte 16))
   (height                0   :type (unsigned-byte 16))
   (data                  nil :type (or (simple-array (unsigned-byte 8)) null))
-  (position              0   :type (unsigned-byte 16))
+  (frame-position        0   :type (unsigned-byte 16))
   (id-bitmask            0   :type (unsigned-byte 32))
   (x-flip-bitmask        0   :type (unsigned-byte 32))
   (y-flip-bitmask        0   :type (unsigned-byte 32))
@@ -171,8 +171,8 @@ https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1
              (cel-height cel) (core::raw-cel-data-height data)
              (cel-data   cel) (core::raw-cel-data-data   data)))
       (:linked
-       (setf (cel-type     cel) :linked
-             (cel-position cel) (core::linked-cel-data-position data)))
+       (setf (cel-type           cel) :linked
+             (cel-frame-position cel) (core::linked-cel-data-position data)))
       (:compressed-image
        (setf (cel-type   cel) :image
              (cel-width  cel) (core::compressed-image-cel-data-width  data)

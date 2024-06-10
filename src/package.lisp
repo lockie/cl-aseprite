@@ -39,7 +39,7 @@ structures.")
    #:cel-width
    #:cel-height
    #:cel-data
-   #:cel-position
+   #:cel-frame-position
    #:cel-id-bitmask
    #:cel-x-flip-bitmask
    #:cel-y-flip-bitmask

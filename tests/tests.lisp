@@ -162,7 +162,7 @@
     (is equalp
         #(0 0 0 255 0 0 0 255 255 255 255 255 0 0 0 255)
         (cel-data cel))
-    (is =       0          (cel-position              cel))
+    (is =       0          (cel-frame-position        cel))
     (is =       0          (cel-id-bitmask            cel))
     (is =       0          (cel-x-flip-bitmask        cel))
     (is =       0          (cel-y-flip-bitmask        cel))
@@ -173,9 +173,9 @@
   (let* ((sprite (load-sprite (test-file "linked-cels")))
          (layer (getf (sprite-layers sprite) :layer1))
          (cel (aref (layer-cels layer) 2)))
-    (is eq :linked (cel-type     cel))
-    (is eq nil     (cel-data     cel))
-    (is =  1       (cel-position cel))))
+    (is eq :linked (cel-type           cel))
+    (is eq nil     (cel-data           cel))
+    (is =  1       (cel-frame-position cel))))
 
 (define-test tags
   :parent cl-aseprite
