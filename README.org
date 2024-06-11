@@ -9,6 +9,8 @@ Aseprite is a proprietary image editor designed for pixel art drawing and animat
 
 LibreSprite is a free and open source fork of Aseprite created after its license changed from GPLv2 to proprietary in 2016.
 
+See the [[https://lockie.gitlab.io/cl-aseprite][documentation page]] for more details.
+
 ** Features
 Provides complete information on all [[https://aseprite.org/docs/layers][layers]], [[https://aseprite.org/docs/new-frame][frames]], [[https://aseprite.org/docs/cel][cels]] and [[https://aseprite.org/docs/tags][tags]] saved within the ~.aseprite~ file, as well as [[https://aseprite.org/docs/sprite][sprite's metadata]].
 
@@ -47,8 +49,8 @@ Installed automatically by Quicklisp, but are worth mentioning.
 
 ** Roadmap
 AKA TODO list
-- documentation
-- tests
+- +documentation+
+- +tests+
 - cover missing features
 
 ** Contributing

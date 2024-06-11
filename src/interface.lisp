@@ -9,7 +9,7 @@
 * `DIRECTION`:   one of `:FORWARD`, `:REVERSE`, `:PING-PONG` or
 `:PING-PONG-REVERSE`
 * `REPEAT`:      repeat N times. 0 means infinite, 1 once etc.
-* `USER-DATA`:   user data"
+* `USER-DATA`:   user data string"
   (first-frame 0   :type (unsigned-byte 16))
   (last-frame  0   :type (unsigned-byte 16))
   (direction   nil :type keyword)
@@ -25,11 +25,11 @@
 * `OPACITY`:               opacity level
 * `Z-INDEX`:               z-index
 * `TYPE`:                  one of `:IMAGE`, `:LINKED` or `:TILEMAP`
-* `USER-DATA`:             user data
+* `USER-DATA`:             user data string
 * `WIDTH`:                 width in pixels (for `:IMAGE` type) or in tiles
-(for :TILEMAP type)
+(for `:TILEMAP` type)
 * `HEIGHT`:                height in pixels (for `:IMAGE` type) or in tiles
-(for :TILEMAP type)
+(for `:TILEMAP` type)
 * `DATA`:                  raw data, only for `:IMAGE` and `:TILEMAP` types
 * `FRAME-POSITION`:        frame position to link with (only for `:LINKED` type)
 * `ID-BITMASK`:            bitmask for tile ID (only for `:TILEMAP` type)
@@ -63,10 +63,11 @@
 * `CHILD-LEVEL`:   relationship with next layer in layers list, see
 [here
 ](https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md#note1)
-* `BLEND-MODE`:    keyword indicating blend mode
+* `BLEND-MODE`:    keyword indicating [blend mode
+](https://aseprite.org/api/blendmode)
 * `OPACITY`:       layer opacity. only valid if `SPRITE-HAS-OPACITY-P` is `T`
 * `TILESET-INDEX`: only for `:TILEMAP` type
-* `USER-DATA`:     user data
+* `USER-DATA`:     user data string
 * `CELS`:          array of `CEL`s, indices correspond to frame numbers"
   (visiblep      nil :type boolean)
   (backgroundp   nil :type boolean)
@@ -94,7 +95,7 @@ indexed sprites)
 * `COLORS`:            number of colors
 * `PALETTE`:           palette as an array of packed ABGR values
 * `PIXEL-RATIO`:       pixel width/pixel height
-* `USER-DATA`:         user data
+* `USER-DATA`:         user data string
 * `FRAMES`:            number of frames in each layer
 * `LAYERS`:            plist of sprite `LAYER`s in reversed order
 * `TAGS`:              plist of frame `TAG`s"

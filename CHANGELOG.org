@@ -6,6 +6,8 @@ The format is based on
 adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 
 ** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.1.0...develop][Unreleased]]
+*** Fixed
+- Minor documentation fixes
 
 
 ** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.0.1...0.1.0][0.1.0]] - 2024-06-10

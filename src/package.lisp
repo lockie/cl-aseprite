@@ -21,14 +21,14 @@ structures.
 Aseprite is a proprietary image editor designed for pixel art drawing and
 animation. It was used in the development of several notable games such as
 Celeste, Loop Hero, and many others (source:
-[Wikipedia](https://en.wikipedia.org/wiki/Aseprite])).
+[Wikipedia](https://en.wikipedia.org/wiki/Aseprite)).
 
 LibreSprite is a free and open source fork of Aseprite created after its license changed from GPLv2 to proprietary in 2016.
 
 Key part of the library is `LOAD-SPRITE` function, which returns `SPRITE`
 structure, which in turn contains lists of `TAG` and `LAYER` structures with
 latter having an array of `CEL` structures. See [Aseprite
-docs](https://aseprite.org/docs) for details of those entities.
+docs](https://aseprite.org/docs) for details on those entities.
 
 In most cases, `CEL`'s `DATA` field contains an array of 32-bit ABGR pixel
 data, so to convert it to image just copy it using `CFFI` into proper
