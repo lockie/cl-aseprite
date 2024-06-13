@@ -57,7 +57,7 @@ AKA TODO list
 Merge requests are welcome, just please submit them against the =develop= branch. For major changes, please [[https://gitlab.com/lockie/cl-aseprite/-/issues/new][open an issue]] first to discuss what you would like to change.
 
 ** Copyright
-Copyright (c) 2024 Andrew Kravchuk (awkravchuk@gmail.com)
+Copyright (C) 2024 Andrew Kravchuk (awkravchuk@gmail.com)
 
 ** License
-[[https://choosealicense.com/licenses/mit][MIT]]
+[[https://choosealicense.com/licenses/gpl-3.0][GPLv3]] (since [[https://github.com/j3pic/lisp-binary][lisp-binary]], on which this library is based, is licensed under GPLv3 anyway)

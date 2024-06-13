@@ -9,6 +9,9 @@ adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 *** Fixed
 - Minor documentation fixes
 
+*** Changed
+- License to GPLv3 (since lisp-binary is licensed under GPLv3 anyway).
+
 
 ** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.0.1...0.1.0][0.1.0]] - 2024-06-10
 *** Added

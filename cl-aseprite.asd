@@ -1,7 +1,7 @@
 (defsystem "cl-aseprite"
   :version "0.1.0"
   :author "Andrew Kravchuk <awkravchuk@gmail.com>"
-  :license "MIT"
+  :license "GPLv3"
   :homepage "https://gitlab.com/lockie/cl-aseprite"
   :depends-on (#:lisp-binary #:chipz #:trivial-types #:alexandria #:let-plus)
   :serial t
