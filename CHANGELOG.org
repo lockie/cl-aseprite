@@ -5,7 +5,10 @@ The format is based on
 [[https://keepachangelog.com/en/1.1.0][Keep a Changelog]], and this project
 adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 
-** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.1.0...develop][Unreleased]]
+** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.1.1...develop][Unreleased]]
+
+
+** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.1.0...0.1.1][0.1.1]] - 2024-06-13
 *** Fixed
 - Minor documentation fixes.
 
