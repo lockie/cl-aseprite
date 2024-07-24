@@ -28,7 +28,7 @@ For now, you'll have to install [[http://dist.luckylambda.technology/releases/lu
 
 Alternatively, just clone this repository to your [[http://blog.quicklisp.org/2018/01/the-quicklisp-local-projects-mechanism.html][Quicklisp's local-projects]] directory and execute ~(ql:quickload :cl-aseprite)~ in your Lisp.
 
-Currently tested to work with SBCL on Linux & Windows. Your Lisp implementation should [[https://github.com/phoe/trivial-package-local-nicknames#supported-implementations][support package-local nicknames]] for this library to work.
+Currently tested to work with SBCL on Linux, MacOS & Windows. Your Lisp implementation should [[https://github.com/phoe/trivial-package-local-nicknames#supported-implementations][support package-local nicknames]] for this library to work.
 
 *** Dependencies
 Installed automatically by Quicklisp, but are worth mentioning.
