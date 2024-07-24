@@ -24,4 +24,4 @@
                  (:file "main")
                  (:file "tests"))))
   :description "Test system for cl-aseprite"
-  :perform (test-op (op c) (uiop:symbol-call #:cl-aseprite/tests '#:run)))
+  :perform (test-op (op c) (uiop:symbol-call :cl-aseprite/tests '#:run)))

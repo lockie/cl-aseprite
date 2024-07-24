@@ -6,6 +6,9 @@ The format is based on
 adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 
 ** [[https://gitlab.com/lockie/cl-aseprite/-/compare/0.1.1...develop][Unreleased]]
+*** Fixed
+- Compilation warning in asd file.
+
 *** Changed
 - Use ~:VERBOSE T~ when ~quickload~'ing main system in tests to catch compilation
   warnings early.
